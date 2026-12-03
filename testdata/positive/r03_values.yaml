@@ -1,0 +1,4 @@
+replicaCount: 2
+auth:
+  enabled: true
+  api_token: "HelmTokenLiteralValue77!"

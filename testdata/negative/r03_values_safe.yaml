@@ -1,0 +1,5 @@
+replicaCount: 2
+auth:
+  enabled: true
+  existingSecret: "app-external-secret"
+  api_token: ""
