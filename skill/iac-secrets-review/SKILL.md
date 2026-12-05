@@ -1,6 +1,8 @@
 ---
 name: iac-secrets-review
 description: "Find secrets in Terraform, Helm and Kustomize files and plan migration to SOPS, Vault or external-secrets. Reports locations and rule IDs only; never prints, copies or logs a secret value."
+metadata:
+  version: "1.0.0"
 ---
 
 # IaC Secrets Review (Lite)
@@ -13,6 +15,14 @@ Activate this skill when the user asks:
 - "Encrypt values.yaml with SOPS."
 - "How do I use Vault with this Terraform module?"
 - Or when reviewing `values.yaml`, `*.tfvars`, `*.tf`, or `kustomization.yaml`.
+
+## When NOT to use
+
+- Secrets in application code, git history or CI variables: use a general secret scanner such as gitleaks.
+- A secret in an approved agent command: use agent-config-audit, which includes a rotation plan.
+- Rotating or revoking the found secret: the skill reports locations and plans migration; rotation happens in the provider.
+- Reviewing the infrastructure change itself: use terraform-plan-review or helm-chart-review.
+- IaC formats other than Terraform, Helm and Kustomize: the rules do not cover them.
 
 ## Safety Invariant
 
