@@ -296,7 +296,7 @@ func TestExitCodesAndNoSecretLeakage(t *testing.T) {
 	if err != nil {
 		t.Fatalf("failed to read %s: %v", "skill/iac-secrets-review/SKILL.md", err)
 	}
-	expectedDesc := "Find secrets in Terraform, Helm and Kustomize files and plan migration to SOPS, Vault or external-secrets. Reports locations and rule IDs only; never prints, copies or logs a secret value."
+	expectedDesc := "Find secrets in Terraform, Helm and Kustomize files and plan migration to SOPS, Vault or external-secrets. Reports locations and rule IDs; never prints a secret value. Use when infrastructure files may hold secrets."
 	if !strings.Contains(string(skillBytes), expectedDesc) {
 		t.Fatalf("%s does not contain description verbatim", "skill/iac-secrets-review/SKILL.md")
 	}

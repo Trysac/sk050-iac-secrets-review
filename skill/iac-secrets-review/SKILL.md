@@ -1,6 +1,6 @@
 ---
 name: iac-secrets-review
-description: "Find secrets in Terraform, Helm and Kustomize files and plan migration to SOPS, Vault or external-secrets. Reports locations and rule IDs only; never prints, copies or logs a secret value."
+description: "Find secrets in Terraform, Helm and Kustomize files and plan migration to SOPS, Vault or external-secrets. Reports locations and rule IDs; never prints a secret value. Use when infrastructure files may hold secrets."
 metadata:
   version: "1.0.0"
 ---
@@ -33,7 +33,7 @@ Never read, print, copy, or log the literal secret value. Always run the scanner
 1. **Scan without exposing values**:
    Run the standalone POSIX script (works without building the Go CLI):
    ```sh
-   sh skill/iac-secrets-review/scripts/scan.sh <path>
+   sh scripts/scan.sh <path>
    ```
    Or, if the `iacsec` CLI is installed:
    ```sh
@@ -48,7 +48,7 @@ Never read, print, copy, or log the literal secret value. Always run the scanner
 5. **User moves the secret value**:
    Instruct the user to store the secret value directly in SOPS, Vault, or their cloud secret manager outside the agent session.
 6. **Verify clean state**:
-   Re-run `sh skill/iac-secrets-review/scripts/scan.sh <path>` and confirm exit code `0`.
+   Re-run `sh scripts/scan.sh <path>` and confirm exit code `0`.
 7. **Post-remediation reminder**:
    Remind the user to rotate any exposed credential and purge it from Git history.
 
